@@ -203,5 +203,5 @@ The files are separate. This is an index, not a setup guide. Some scripts contai
 - `clearNotifications.ps1`: clears Windows notification history for the current user.
 - `docx to txt.py`: converts DOCX files to plain text.
 - `extract pdf highlights.py`: extracts PDF highlight annotations.
-- `settings.json`: editor settings file.
+- `settings.json`: Visual Studio Code settings file.
 - `txt to mp3.py`: converts text files to MP3 using Microsoft Edge's text-to-speech voices.
