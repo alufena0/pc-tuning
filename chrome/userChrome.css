@@ -1,0 +1,460 @@
+/* ### ###    PhotonUI Sharp Tabs, Non floating    ### ### */
+@import 'non_floating_sharp_tabs.css';
+@import 'photon_tab_separators.css';
+@import 'iconized_main_menu.css';
+@import 'tab_line_loading_indicator.css';
+@import 'tighten_up_menus.css';
+@import 'playing_icon.css';
+
+/* Enable urlbar border when focused */
+#urlbar:focus-within > #urlbar-background {
+  border-color: -moz-accent-color !important;
+  border-width: 1px !important;
+}
+
+#tabbrowser-tabs[haspinnedtabs]:not([positionpinnedtabs])
+  > #tabbrowser-arrowscrollbox
+  > .tabbrowser-tab[first-visible-unpinned-tab] {
+  /* Disable gap between the last pinned tab and the first visible tab */
+  margin-inline-start: 0 !important;
+}
+
+/* No need, can be set with browser.tabs.tabMinWidth
+ * ref: https://support.mozilla.org/en-US/questions/1253108
+#tabbrowser-tabs {
+  --tab-min-width: 76px;
+}
+*/
+
+/* Disable tab label mask on hover */
+.tabbrowser-tab[visuallyselected='true']:hover,
+#tabbrowser-tabs:not([closebuttons='activetab'])
+  > #tabbrowser-arrowscrollbox
+  > .tabbrowser-tab:not([visuallyselected='true']):hover {
+  --tab-label-mask-size: 0 !important;
+}
+
+/* Disable tab label mask
+ * Proton default value = 2em
+ * This is a tweak. Photo does contain this mask.
+ */
+.tabbrowser-tab {
+  --tab-label-mask-size: 0 !important;
+}
+
+:root {
+  --tab-min-height: 33px !important;
+  --tabs-border-color: rgba(0, 0, 0, 0.3);
+  --tabs-navbar-shadow-size: 1px;
+}
+#alltabs-button {
+  display: none !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --firefoxcss-tab-speaker-icon-color: hsl(0, 0%, 100%);
+    --firefoxcss-tab-speaker-hover-bg-color: hsla(0, 0%, 80%);
+    --firefoxcss-tab-speaker-icon-hover-color: hsl(0, 0%, 10%);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --firefoxcss-tab-speaker-icon-color: hsl(0, 0%, 10%);
+    --firefoxcss-tab-speaker-hover-bg-color: hsla(0, 0%, 20%);
+    --firefoxcss-tab-speaker-icon-hover-color: hsl(0, 0%, 100%);
+  }
+}
+
+/* Speaker on tabs color fixes */
+#tabbrowser-tabs:not([orient='vertical'])
+  .tabbrowser-tab:not([pinned])
+  .tab-icon-overlay:not([crashed]) {
+  &:is([soundplaying], [muted], [activemedia-blocked]) {
+    fill: var(--firefoxcss-tab-speaker-icon-color) !important;
+    background-color: transparent !important;
+    border: none !important;
+    transform: scale(1.4);
+    transition:
+      transform 200ms ease-in-out,
+      fill 100ms ease-in-out,
+      background-color 100ms ease-in-out !important;
+    filter: drop-shadow(-1px 1px 1px light-dark(#0000002e, #00000052));
+    &:hover {
+      background-color: var(--firefoxcss-tab-speaker-hover-bg-color) !important;
+      fill: var(--firefoxcss-tab-speaker-icon-hover-color) !important;
+      border: none !important;
+      transform: scale(1.1);
+      transition:
+        transform 200ms ease-in-out,
+        fill 100ms ease-in-out,
+        background-color 100ms ease-in-out,
+        filter 100ms ease-in-out !important;
+    }
+  }
+}
+
+#tabbrowser-tabs:not([orient='vertical'])
+  .tabbrowser-tab[pinned]
+  .tab-icon-overlay:not([crashed]) {
+  &:is([soundplaying], [muted], [activemedia-blocked]) {
+    background-color: #0000002e !important;
+    backdrop-filter: blur(6px);
+    fill: var(--firefoxcss-tab-speaker-icon-color) !important;
+    border: 1px solid #ffffff29 !important;
+    transition:
+      transform 100ms ease-in-out,
+      fill 100ms ease-in-out,
+      background-color 100ms ease-in-out;
+
+    &:hover {
+      fill: var(--firefoxcss-tab-speaker-icon-color) !important;
+      background-color: transparent !important;
+      border: 1px solid #ffffff29 !important;
+      transition:
+        transform 100ms ease-in-out,
+        fill 100ms ease-in-out,
+        background-color 100ms ease-in-out !important;
+      transform: scale(1.3) translate(-8%, 14%);
+      transform-origin: center !important;
+    }
+  }
+}
+
+#tabbrowser-tabs[orient='vertical']
+  .tabbrowser-tab
+  .tab-icon-overlay:not([crashed]) {
+  &:is([soundplaying], [muted], [activemedia-blocked]) {
+    background-color: #0000002e !important;
+    backdrop-filter: blur(6px);
+    fill: var(--firefoxcss-tab-speaker-icon-color) !important;
+    border: 1px solid #ffffff29 !important;
+    transition:
+      transform 100ms ease-in-out,
+      fill 100ms ease-in-out,
+      background-color 100ms ease-in-out;
+
+    &:hover {
+      fill: var(--firefoxcss-tab-speaker-icon-color) !important;
+      background-color: transparent !important;
+      border: 1px solid #ffffff29 !important;
+      transition:
+        transform 100ms ease-in-out,
+        fill 100ms ease-in-out,
+        background-color 100ms ease-in-out !important;
+      transform: scale(1.3) translate(-8%, 14%);
+      transform-origin: center !important;
+    }
+  }
+}
+
+/* Adiciona um ícone a pastas com abas descartadas */
+@namespace url('http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul');
+
+/* Adiciona um ícone para pastas com abas descartadas sem ocupar espaço extra */
+#tabbrowser-tabs .tabbrowser-tab[pending]::before {
+  content: '\1F534'; /* Emoji de círculo azul */
+  font-size: 10px; /* Mantém pequeno */
+  position: absolute; /* Remove do fluxo normal */
+  margin-right: 0; /* Remove margem */
+  opacity: 1; /* Opacidade para visibilidade */
+  left: 9px; /* Mantém a mesma posição horizontal */
+  top: 10px; /* Posição vertical aumentada para ficar mais abaixo */
+  z-index: 9999; /* Garante que fique visível acima de outros elementos */
+  text-shadow: 0px 0px 2px white; /* Contorno branco para destacar */
+}
+
+/* Para garantir que o contêiner da aba tenha position relative para o absolute funcionar */
+#tabbrowser-tabs .tabbrowser-tab[pending] {
+  position: relative;
+}
+
+.urlbarView-results {
+  max-height: 800px !important;
+  overflow-y: auto !important;
+}
+
+/* * {
+  border-radius: 0px !important;
+}
+
+:root {
+  --urlbar-container-padding-block: 0 !important;
+  --tab-margin-block: 0 !important;
+} */
+
+@namespace url('http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul');
+
+#nav-bar-customization-target,
+#nav-bar-customization-target .toolbarbutton-1,
+.unified-extensions-item-action-button {
+  --toolbarbutton-inner-padding: 0px !important;
+  margin-inline: 0px !important;
+  padding-inline: 0px !important;
+}
+
+#nav-bar-customization-target toolbaritem,
+#nav-bar-customization-target toolbarbutton,
+#nav-bar-customization-target toolbarpaletteitem {
+  margin-inline: -2px !important;
+}
+
+/* De-Nova tokens: pre-Nova radii, neutral greys instead of violet tints, Photon blue accent. */
+:root,
+:host {
+  /* page backgrounds: white / neutral, not Nova's tinted grey */
+  --background-color-canvas: light-dark(#fff, #1c1b22) !important;
+  --background-color-box: light-dark(#fff, #23222b) !important;
+  --table-row-background-color-alternate: light-dark(
+    #f0f0f4,
+    #23222b
+  ) !important;
+  --tabpanel-background-color: light-dark(#f9f9fb, #2b2a33) !important;
+
+  /* icons: softer grey in light mode, as before Nova */
+  --icon-color: light-dark(#5b5b66, #fbfbfe) !important;
+
+  /* Add-ons side navigation: square pale highlight with a blue bar, tighter rows */
+  --page-nav-button-background-color-hover: color-mix(
+    in srgb,
+    currentColor 14%,
+    transparent
+  ) !important;
+  --page-nav-button-background-color-active: color-mix(
+    in srgb,
+    currentColor 21%,
+    transparent
+  ) !important;
+  --page-nav-button-background-color-selected: color-mix(
+    in srgb,
+    var(--color-accent-primary) 10%,
+    transparent
+  ) !important;
+  --page-nav-button-border-color: unset !important;
+  --page-nav-button-border-radius: 4px !important;
+  --page-nav-button-border-radius-focused: 4px !important;
+  --page-nav-button-indicator-background-color: var(
+    --color-accent-primary
+  ) !important;
+  --page-nav-button-indicator-width: 4px !important;
+  --page-nav-button-padding: var(--space-small) var(--space-medium) !important;
+  --page-nav-button-padding-small: var(--space-small) !important;
+  --page-nav-button-text-color-selected: var(--color-accent-primary) !important;
+  --page-nav-focus-outline-offset: calc(
+    -1 * var(--focus-outline-width)
+  ) !important;
+  --page-nav-focus-padding: 0px !important;
+  --page-nav-hr-background-color: var(--border-color) !important;
+
+  /* corners */
+  --border-radius-xsmall: 2px !important;
+  --border-radius-small: 4px !important;
+  --border-radius-medium: 4px !important;
+  --border-radius-large: 8px !important;
+  --border-radius-xlarge: 8px !important;
+  --button-border-radius: 4px !important;
+  --popup-border-radius: 6px !important;
+  --panel-menuitem-border-radius: 4px !important;
+  --input-search-border-radius: 4px !important;
+  --toolbarbutton-border-radius: 4px !important;
+  --tab-border-radius: 4px !important;
+
+  /* accent: blue, not violet */
+  --color-accent-primary: light-dark(#0060df, #00ddff) !important;
+  --color-accent-primary-hover: light-dark(#0250bb, #80ebff) !important;
+  --color-accent-primary-active: light-dark(#054096, #aaf2ff) !important;
+  --color-accent-primary-selected: light-dark(#0060df, #00ddff) !important;
+  --color-accent-attention: light-dark(#2ac3a2, #54ffbd) !important;
+  --button-border-color: transparent !important;
+  --button-border-color-selected: transparent !important;
+  --toolbarbutton-icon-fill-attention: light-dark(#0060df, #00ddff) !important;
+  --icon-color-information: light-dark(#0060df, #00ddff) !important;
+  --icon-color-accent-primary-desaturated: light-dark(
+    #5b5b66,
+    #bfbfc9
+  ) !important;
+  --text-color-accent-primary-selected: light-dark(#fff, #15141a) !important;
+  --button-text-color-primary: light-dark(#fbfbfe, #15141a) !important;
+  --focus-outline-color: light-dark(#0061e0, #00ddff) !important;
+  --link-color: light-dark(#0060df, #00ddff) !important;
+  --link-color-hover: light-dark(#0250bb, #80ebff) !important;
+  --link-color-active: light-dark(#054096, #aaf2ff) !important;
+
+  /* neutral text, buttons and hover states */
+  --text-color: light-dark(#15141a, #fbfbfe) !important;
+  --button-text-color: light-dark(#15141a, #fbfbfe) !important;
+  --button-background-color: color-mix(
+    in srgb,
+    currentColor 7%,
+    transparent
+  ) !important;
+  --button-background-color-hover: color-mix(
+    in srgb,
+    currentColor 14%,
+    transparent
+  ) !important;
+  --button-background-color-active: color-mix(
+    in srgb,
+    currentColor 21%,
+    transparent
+  ) !important;
+  --button-background-color-selected: color-mix(
+    in srgb,
+    currentColor 21%,
+    transparent
+  ) !important;
+  --button-background-color-ghost: transparent !important;
+  --button-background-color-primary-disabled: color-mix(
+    in srgb,
+    var(--color-accent-primary) 40%,
+    transparent
+  ) !important;
+  --toolbarbutton-background-color-hover: color-mix(
+    in srgb,
+    currentColor 17%,
+    transparent
+  ) !important;
+  --toolbarbutton-background-color-active: color-mix(
+    in srgb,
+    currentColor 30%,
+    transparent
+  ) !important;
+  --tab-background-color-hover: color-mix(
+    in srgb,
+    currentColor 11%,
+    transparent
+  ) !important;
+  --info-bar-border-color: var(--border-color-deemphasized) !important;
+  --background-color-information: light-dark(#f0f0f4, #23222b) !important;
+  --background-color-box-info: light-dark(#f0f0f4, #23222b) !important;
+
+  /* no violet-to-orange gradient behind the toolbars or under the selected tab */
+  --toolbox-background-gradient: none !important;
+  --tab-border-color-selected-leading: transparent !important;
+  --tab-border-color-selected-trailing: transparent !important;
+  --tab-border-color-accent: linear-gradient(
+    transparent,
+    transparent
+  ) !important;
+  --tab-box-shadow-selected:
+    0 0 1px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Toolbar colours only when no theme is active; a theme sets its own. */
+:root:not([lwtheme]) {
+  --toolbar-field-background-color: light-dark(
+    rgba(0, 0, 0, 0.05),
+    rgba(0, 0, 0, 0.3)
+  ) !important;
+  --toolbar-field-background-color-focus: light-dark(
+    #fff,
+    rgb(66, 65, 77)
+  ) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-border-color-focus: color-mix(
+    in srgb,
+    var(--focus-outline-color) 50%,
+    transparent
+  ) !important;
+  --toolbar-field-text-color: light-dark(#15141a, #fbfbfe) !important;
+  --toolbar-field-text-color-focus: light-dark(#000, #fbfbfe) !important;
+  --toolbar-background-color: light-dark(#f9f9fb, #2b2a33) !important;
+  --tab-background-color-selected: light-dark(
+    #fff,
+    rgba(106, 106, 120, 0.7)
+  ) !important;
+  --tab-text-color-selected: light-dark(#15141a, #fff) !important;
+  --toolbarbutton-icon-fill: light-dark(
+    color-mix(in srgb, currentColor 69%, transparent),
+    currentColor
+  ) !important;
+}
+
+/* Tab strip sizing as before Nova (default density): 36px tabs, 4px above and below. */
+:root:not([uidensity]) {
+  --tab-min-height: 36px !important;
+  --tab-margin-block: 4px !important;
+  --tab-group-label-size: 24px !important;
+  --tab-content-button-size: 24px !important;
+  --tab-content-button-padding: 6px !important;
+}
+
+/* Container-tab colour line. Offset: Nova default is -4px (line sits above the tab);
+   0 = line inside the top edge of the tab, positive values move it further down.
+   Inset: Nova default 8px; 0 = full tab width. Thickness is 2px by default. */
+:root {
+  /* no outline around the selected tab (Nova draws one from the theme's tab line colour) */
+  --tab-border-color-selected: transparent !important;
+  --tab-context-line-outer-offset: 0px !important;
+  --tab-context-line-inline-offset: 0px !important;
+}
+
+/* Toolbar icons: grown by 2 * --icon-grow, button size unchanged (padding shrinks to compensate). */
+toolbar .toolbarbutton-1 {
+  --icon-grow: 0px;
+}
+toolbar .toolbarbutton-1 > .toolbarbutton-icon,
+toolbar .toolbarbutton-1 > .toolbarbutton-badge-stack {
+  box-sizing: border-box !important;
+  padding: calc(
+    var(--toolbarbutton-padding-inner) - var(--icon-grow)
+  ) !important;
+}
+toolbar .toolbarbutton-1 > .toolbarbutton-icon {
+  width: var(--toolbarbutton-icon-size) !important;
+  height: var(--toolbarbutton-icon-size) !important;
+}
+
+/* Structure: square off the url bar, content area and sidebar. */
+#urlbar,
+#urlbar-container,
+#searchbar,
+.searchbar-textbox {
+  --urlbar-border-radius: 4px !important;
+  --urlbarview-border-radius: 4px !important;
+  --urlbar-inner-border-radius: 3px !important;
+}
+#urlbar-background,
+#urlbar[open] > .urlbarView {
+  border-radius: 4px !important;
+}
+.urlbarView-row,
+.urlbarView-row-inner {
+  border-radius: 4px !important;
+}
+.tab-background,
+.tab-group-label,
+.tab-group-label-container {
+  border-radius: 4px !important;
+}
+.tab-background:is([selected], [multiselected]):not([multiselected]) {
+  outline-color: transparent !important;
+  border-color: transparent !important;
+}
+.browserContainer,
+#tabbrowser-tabpanels,
+#sidebar-box {
+  --sidebar-box-start-start-radius: 0 !important;
+  --sidebar-box-start-end-radius: 0 !important;
+}
+#tabbrowser-tabpanels .browserContainer {
+  border-radius: 4px !important;
+}
+.toolbarbutton-1,
+.bookmark-item,
+#nav-bar-customization-target > toolbarbutton {
+  border-radius: 4px !important;
+}
+menupopup,
+panel,
+.panel-arrowcontent,
+.popup-internal-box {
+  --panel-border-radius: 6px !important;
+}
+menuitem,
+menu,
+.subviewbutton,
+.panel-subview-body > .subviewbutton {
+  border-radius: 4px !important;
+}

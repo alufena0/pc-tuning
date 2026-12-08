@@ -1,0 +1,149 @@
+@-moz-document url-prefix("about:"), url-prefix("chrome:") {
+/* De-Nova tokens: pre-Nova radii, neutral greys instead of violet tints, Photon blue accent. */
+:root, :host {
+  /* page backgrounds: white / neutral, not Nova's tinted grey */
+  --background-color-canvas: light-dark(#fff, #1c1b22) !important;
+  --background-color-box: light-dark(#fff, #23222b) !important;
+  --table-row-background-color-alternate: light-dark(#f0f0f4, #23222b) !important;
+
+  /* icons: softer grey in light mode, as before Nova */
+  --icon-color: light-dark(#5b5b66, #fbfbfe) !important;
+
+  /* Settings / Add-ons side navigation: square pale highlight with a blue bar, tighter rows */
+  --page-nav-button-background-color-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
+  --page-nav-button-background-color-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+  --page-nav-button-background-color-selected: color-mix(in srgb, var(--color-accent-primary) 10%, transparent) !important;
+  --page-nav-button-border-color: unset !important;
+  --page-nav-button-border-radius: 4px !important;
+  --page-nav-button-border-radius-focused: 4px !important;
+  --page-nav-button-indicator-background-color: var(--color-accent-primary) !important;
+  --page-nav-button-indicator-width: 4px !important;
+  --page-nav-button-padding: var(--space-small) var(--space-medium) !important;
+  --page-nav-button-padding-small: var(--space-small) !important;
+  --page-nav-button-text-color-selected: var(--color-accent-primary) !important;
+  --page-nav-focus-outline-offset: calc(-1 * var(--focus-outline-width)) !important;
+  --page-nav-focus-padding: 0px !important;
+  --page-nav-hr-background-color: var(--border-color) !important;
+
+  /* corners */
+  --border-radius-xsmall: 2px !important;
+  --border-radius-small: 4px !important;
+  --border-radius-medium: 4px !important;
+  --border-radius-large: 8px !important;
+  --border-radius-xlarge: 8px !important;
+  --button-border-radius: 4px !important;
+  --popup-border-radius: 6px !important;
+  --panel-menuitem-border-radius: 4px !important;
+  --input-search-border-radius: 4px !important;
+  --toolbarbutton-border-radius: 4px !important;
+  --tab-border-radius: 4px !important;
+
+  /* accent: blue, not violet */
+  --color-accent-primary: light-dark(#0060df, #00ddff) !important;
+  --color-accent-primary-hover: light-dark(#0250bb, #80ebff) !important;
+  --color-accent-primary-active: light-dark(#054096, #aaf2ff) !important;
+  --color-accent-primary-selected: light-dark(#0060df, #00ddff) !important;
+  --color-accent-attention: light-dark(#2ac3a2, #54ffbd) !important;
+  --button-border-color: transparent !important;
+  --button-border-color-selected: transparent !important;
+  --toolbarbutton-icon-fill-attention: light-dark(#0060df, #00ddff) !important;
+  --icon-color-information: light-dark(#0060df, #00ddff) !important;
+  --icon-color-accent-primary-desaturated: light-dark(#5b5b66, #bfbfc9) !important;
+  --text-color-accent-primary-selected: light-dark(#fff, #15141a) !important;
+  --button-text-color-primary: light-dark(#fbfbfe, #15141a) !important;
+  --focus-outline-color: light-dark(#0061e0, #00ddff) !important;
+  --link-color: light-dark(#0060df, #00ddff) !important;
+  --link-color-hover: light-dark(#0250bb, #80ebff) !important;
+  --link-color-active: light-dark(#054096, #aaf2ff) !important;
+
+  /* neutral text, buttons and hover states */
+  --text-color: light-dark(#15141a, #fbfbfe) !important;
+  --button-text-color: light-dark(#15141a, #fbfbfe) !important;
+  --button-background-color: color-mix(in srgb, currentColor 7%, transparent) !important;
+  --button-background-color-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
+  --button-background-color-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+  --button-background-color-selected: color-mix(in srgb, currentColor 21%, transparent) !important;
+  --button-background-color-ghost: transparent !important;
+  --button-background-color-primary-disabled: color-mix(in srgb, var(--color-accent-primary) 40%, transparent) !important;
+  --toolbarbutton-background-color-hover: color-mix(in srgb, currentColor 17%, transparent) !important;
+  --toolbarbutton-background-color-active: color-mix(in srgb, currentColor 30%, transparent) !important;
+  --toolbarbutton-icon-fill: light-dark(color-mix(in srgb, currentColor 69%, transparent), currentColor) !important;
+  --tab-background-color-hover: color-mix(in srgb, currentColor 11%, transparent) !important;
+  --info-bar-border-color: var(--border-color-deemphasized) !important;
+  --background-color-information: light-dark(#f0f0f4, #23222b) !important;
+  --background-color-box-info: light-dark(#f0f0f4, #23222b) !important;
+
+  /* toolbar and url field, as before Nova */
+  --toolbar-field-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3)) !important;
+  --toolbar-field-background-color-focus: light-dark(#fff, rgb(66, 65, 77)) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-border-color-focus: color-mix(in srgb, var(--focus-outline-color) 50%, transparent) !important;
+  --toolbar-field-text-color: light-dark(#15141a, #fbfbfe) !important;
+  --toolbar-field-text-color-focus: light-dark(#000, #fbfbfe) !important;
+  --toolbar-background-color: light-dark(#f9f9fb, #2b2a33) !important;
+
+  /* no violet-to-orange gradient behind the toolbars or under the selected tab */
+  --toolbox-background-gradient: none !important;
+  --toolbox-background-image: none !important;
+  --tab-border-color-selected-leading: transparent !important;
+  --tab-border-color-selected-trailing: transparent !important;
+  --tab-border-color-accent: transparent !important;
+  --tab-box-shadow-selected: 0 0 1px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Message bars (e.g. the notice at the top of Add-ons): tinted background and centred circular icon, as before Nova. */
+moz-message-bar {
+  --message-bar-background-color: var(--background-color-information) !important;
+  --message-bar-background-color-critical: var(--background-color-critical) !important;
+  --message-bar-background-color-success: var(--background-color-success) !important;
+  --message-bar-background-color-warning: var(--background-color-warning) !important;
+  --message-bar-border-color: oklch(from var(--message-bar-icon-color) l c h / 20%) !important;
+  --message-bar-close-margin-block-start: 0px !important;
+  --message-bar-close-margin-inline-end: 0px !important;
+  --message-bar-container-padding-block: var(--space-small) !important;
+  --message-bar-container-padding-inline: var(--space-medium) var(--space-small) !important;
+  --message-bar-content-padding-block: 0 !important;
+  --message-bar-content-padding-inline: 0 !important;
+  --message-bar-icon-container-align-items: center !important;
+  --message-bar-icon-container-border: none !important;
+  --message-bar-icon-container-border-radius: var(--border-radius-circle) !important;
+  --message-bar-icon-container-border-radius-end-end: var(--border-radius-circle) !important;
+  --message-bar-icon-container-border-radius-end-start: var(--border-radius-circle) !important;
+  --message-bar-icon-container-border-radius-start-end: var(--border-radius-circle) !important;
+  --message-bar-icon-container-border-radius-start-start: var(--border-radius-circle) !important;
+  --message-bar-icon-container-height: min-content !important;
+  --message-bar-icon-container-margin-block-start: var(--space-small) !important;
+  --message-bar-icon-container-margin-block-start-offset: 2px !important;
+  --message-bar-icon-container-padding: 0px !important;
+  --message-bar-icon-container-padding-block-start: 0px !important;
+  --message-bar-text-container-padding-block: calc((var(--message-bar-container-min-height) - var(--message-bar-icon-size)) / 2) !important;
+}
+
+/* Dropdowns: no outline (Nova sets a visible border colour on moz-select). */
+moz-select {
+  --select-border-color: transparent !important;
+  --select-border-color-hover: transparent !important;
+  --select-border-color-disabled: transparent !important;
+  --select-font-size: var(--button-font-size) !important;
+}
+
+/* The side navigation redefines its tokens on its own host elements, so values set on the
+   page root never reach it; set them on the components themselves. */
+moz-page-nav, moz-page-nav-button {
+  --page-nav-button-background-color-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
+  --page-nav-button-background-color-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+  --page-nav-button-background-color-selected: color-mix(in srgb, var(--color-accent-primary) 10%, transparent) !important;
+  --page-nav-button-border-color: unset !important;
+  --page-nav-button-border-radius: 4px !important;
+  --page-nav-button-border-radius-focused: 4px !important;
+  --page-nav-button-indicator-background-color: var(--color-accent-primary) !important;
+  --page-nav-button-indicator-width: 4px !important;
+  --page-nav-button-padding: var(--space-small) var(--space-medium) !important;
+  --page-nav-button-padding-small: var(--space-small) !important;
+  --page-nav-button-text-color-selected: var(--color-accent-primary) !important;
+  --page-nav-focus-outline-offset: calc(-1 * var(--focus-outline-width)) !important;
+  --page-nav-focus-padding: 0px !important;
+  --page-nav-hr-background-color: var(--border-color) !important;
+  --icon-color: light-dark(#5b5b66, #fbfbfe) !important;
+}
+}
