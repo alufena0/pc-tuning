@@ -447,7 +447,7 @@ toolbar .toolbarbutton-1 > .toolbarbutton-icon {
   border-radius: 4px !important;
 }
 menupopup,
-panel,
+panel:not(.autoscroller),
 .panel-arrowcontent,
 .popup-internal-box {
   --panel-border-radius: 6px !important;
