@@ -81,7 +81,7 @@ The files are separate. This is an index, not a setup guide. Some scripts contai
 - [`Set Hardening Firewall Rules.ps1`](./Set%20Hardening%20Firewall%20Rules.ps1): downloads IP lists and creates inbound and outbound firewall rules.
 - [`Set Unbound Filter.ps1`](./Set%20Unbound%20Filter.ps1): converts entries from the Windows hosts file into an Unbound blocklist.
 - [`Toggle Firewall.bat`](./Toggle%20Firewall.bat): toggles the Windows Firewall service or policy state.
-- [`Toggle Hosts.bat`](./Toggle%20Hosts.bat): switches the active hosts file.
+- [`Toggle Hosts.bat`](./Toggle%20Hosts.bat): renames hosts to hosts1 to disable it, and back to hosts to enable it.
 - [`blocklist.conf`](./blocklist.conf): Unbound local-zone entries.
 - [`hosts`](./hosts): hosts file containing domain mappings.
 - [`service.conf`](./service.conf): Unbound DNS service configuration, listening on localhost.
