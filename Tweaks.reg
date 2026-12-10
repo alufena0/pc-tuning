@@ -310,7 +310,7 @@ Windows Registry Editor Version 5.00
 "DontVerifyRandomDrivers"=dword:00000001 ; 00000000/00000001
 "DynamicMemory"=dword:00000000 ; 00000000/00000001
 "EnableCfg"=dword:00000000 ; =-, 00000000 security option for anticheats
-"EnableCompression"=dword:00000000
+"EnableCompression"=dword:00000001 ; 00000000/00000001
 "EnableCooling"=dword:00000000
 "EnableHighPrecisionClockSync"=dword:00000000
 "EnableHyperThreadingOptimization"=dword:00000000 ; 00000000/00000001
@@ -1159,7 +1159,7 @@ Windows Registry Editor Version 5.00
 "DisableRenderAhead"=dword:00000001
 "DisablePreemption"=dword:00000000
 "DisablePowerManagement"=dword:00000001
-"DisableGPUTimeout"=dword:00000001
+"DisableGPUTimeout"=dword:00000001 ; 00000000/00000001
 "DisableBuffering"=dword:00000001
 "DisableFramePacing"=dword:00000001
 "DisablePresentThrottling"=dword:00000001
@@ -4151,8 +4151,8 @@ Windows Registry Editor Version 5.00
 "DisableGDIAcceleration"=dword:00000000
 "DisableGdiContextGpuVa"=dword:00000000 ; 00000000/00000001
 "DisableGpuIdle"=dword:00000001
-"DisableGpuMemoryCompression"=dword:00000001
-"DisableGpuTimeoutDetection"=dword:00000001 ; 00000000/00000001
+"DisableGpuMemoryCompression"=dword:00000000 ; 00000000/00000001
+"DisableGpuTimeoutDetection"=dword:00000000 ; 00000000/00000001
 "DisableIndependentVidPnVSync"=dword:00000001 ; 00000000/00000001
 "DisableKmRender"=dword:00000000
 "DisableKmRenderBoost"=dword:00000000
@@ -4215,7 +4215,7 @@ Windows Registry Editor Version 5.00
 "EnablePanelFitterSupport"=dword:00000000
 "EnablePerformanceMode"=dword:00000001
 "EnablePODebounce"=dword:00000000 ; 00000000/00000001
-"EnablePreemption"=dword:00000000 ; 00000000/00000001
+"EnablePreemption"=dword:00000001 ; 00000000/00000001
 "EnableRuntimePowerManagement"=dword:00000000 ; 00000000/00000001
 "EnableSCGMidBufferPreemption"=dword:00000001 ; 00000000/00000001
 "EnableTimedCalls"=dword:00000000
@@ -4385,7 +4385,7 @@ Windows Registry Editor Version 5.00
 "Timeout"=dword:00000078 ; 00000007/00000078
 
 [HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\TdrWatch]
-"TDR_RECOVERY"=dword:00000001
+"TDR_RECOVERY"=dword:00000000 ; 00000000/00000001
 
 [HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Watchdog\Logging]
 "BreakOnError"=dword:00000001
@@ -4454,7 +4454,7 @@ Windows Registry Editor Version 5.00
 "EnableMidBufferPreemptionForHighTdrTimeout"=dword:00000001
 "EnableMidGfxPreemption"=dword:00000001
 "EnableMidGfxPreemptionVGPU"=dword:00000001
-"EnablePreemption"=dword:00000000
+"EnablePreemption"=dword:00000001
 "EnableRuntimePowerManagement"=dword:00000000
 "EnableSCGMidBufferPreemption"=dword:00000001
 "ExitLatency"=dword:00000000
@@ -4582,7 +4582,7 @@ Windows Registry Editor Version 5.00
 "ENABLE_OCA_LOGGING"=dword:00000000
 "EnablePerformanceMode"=dword:00000001
 "EnablePowerThrottle"=dword:00000000
-"EnablePreemption"=dword:00000000
+"EnablePreemption"=dword:00000001
 "EnableRuntimePowerManagement"=dword:00000000
 "EnableSCGMidBufferPreemption"=dword:00000001
 "EnableSystemMemoryTiling"=dword:00000000
@@ -4861,7 +4861,7 @@ Windows Registry Editor Version 5.00
 "EnablePerformanceMode"=dword:00000001
 ; "EnablePowerManagement"=dword:00000000
 "EnablePowerThrottle"=dword:00000000
-"EnablePreemption"=dword:00000000
+"EnablePreemption"=dword:00000001
 "EnableRTX20Optimizations"=dword:00000001
 "EnableRuntimePowerManagement"=dword:00000000
 "EnableSCGMidBufferPreemption"=dword:00000001
@@ -5019,7 +5019,7 @@ Windows Registry Editor Version 5.00
 "RmEnableNoiseAwarePll"=dword:00000000
 ; "RMEnablePowerManagement"=dword:00000000
 "RMEnablePowerSupplyCapacity"=dword:00000000 ; 00000000/00000001
-"RMEnablePreemption"=dword:00000000 ; 00000000/00000001
+"RMEnablePreemption"=dword:00000001 ; 00000000/00000001
 "RmEnableProtectedPcie"=dword:00000000
 "RMEnableSHMECC"=dword:00000000
 "RMEnableSMECC"=dword:00000000
@@ -5269,7 +5269,7 @@ Windows Registry Editor Version 5.00
 "EnableMidBufferPreemptionForHighTdrTimeout"=dword:00000001
 "EnableMidGfxPreemption"=dword:00000001
 "EnableMidGfxPreemptionVGPU"=dword:00000001
-"EnablePreemption"=dword:00000000
+"EnablePreemption"=dword:00000001
 "EnablePreemptiveSubmit"=dword:00000001
 "EnableReclaim"=dword:00000000 ; 00000000 hags off/00000001 hags on
 "EnableSCGMidBufferPreemption"=dword:00000001
@@ -5606,7 +5606,7 @@ Windows Registry Editor Version 5.00
 "EnableMidBufferPreemptionForHighTdrTimeout"=dword:00000001
 "EnableMidGfxPreemption"=dword:00000001
 "EnableMidGfxPreemptionVGPU"=dword:00000001
-"EnablePreemption"=dword:00000000
+"EnablePreemption"=dword:00000001
 "EnablePStates"=dword:00000000
 "EnableRID61684"=dword:00000001
 "EnableRID73779"=dword:00000001
@@ -14639,6 +14639,7 @@ Windows Registry Editor Version 5.00
 "LocalBrowserDataShareEnabled"=dword:00000000
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"SpawnNtpOnLastTabCloseEnabled"=dword:00000000
 "BatterySaverModeAvailability"=dword:00000000
 "RemixCustomRemixesAllowed"=dword:00000000
 "CommercialJourneysGetThingsDoneEnabled"=dword:00000000
@@ -18460,7 +18461,7 @@ Windows Registry Editor Version 5.00
 "ThreadDpcEnable"=dword:00000001
 
 [HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\igfx\Parameters]
-"EnablePreemption"=dword:00000000
+"EnablePreemption"=dword:00000001
 
 [-HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\MapsBroker]
 [HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\MapsBroker]
@@ -31900,6 +31901,9 @@ Windows Registry Editor Version 5.00
 "AllowVpnOverMeteredNetworks"=dword:00000000 ; 00000000/00000001
 "AllowVpnWhileRoaming"=dword:00000000 ; 00000000/00000001
 
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\DeviceInstall\Parameters]
+"DeviceInstallDisabled"=dword:00000000 ; 00000000/bricks sysprep 00000001
+
 [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DeviceSetup]
 "CostedNetworkPolicy"=dword:00000000
 "CoInstallerCount"=dword:00000000
@@ -31915,7 +31919,7 @@ Windows Registry Editor Version 5.00
 "DisableDeviceSearch"=dword:00000001
 "InstallTimeout"=dword:00000000
 "CoInstallerTimeout"=dword:00000000
-"DeviceInstallDisabled"=dword:00000001
+"DeviceInstallDisabled"=dword:00000000
 "DisableAsync"=dword:00000001
 "DisableAsyncInstallation"=dword:00000001
 "DeviceSetupManagerEnabled"=dword:00000000
@@ -43476,6 +43480,7 @@ Windows Registry Editor Version 5.00
 "MPEG-4: {f81b1b56-7613-4ee4-bc05-1fab5de5c07e}"=""
 "WAV: {e46787a1-4629-4423-a693-be1f003b2742}"=""
 "{1E1F2315-7C3C-4603-BE7B-D2F2117D6DFF}"="Open in Intelligent Terminal"
+"{DCACA03D-01CA-410C-8F35-FBEB05CA8BF0}"="ABBYY FineReader 16"
 
 [HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked]
 "{02DB545A-3E20-46DE-83A5-1329B1E88B6B}"=""
@@ -63538,8 +63543,8 @@ Windows Registry Editor Version 5.00
 "PresentImmediately"=dword:00000001
 "FenceCompletionDelay"=dword:00000000
 "CommandQueuePriority"=dword:00000002
-"DisableGPUTimeout"=dword:00000001
-"DisablePreemption"=dword:00000001
+"DisableGPUTimeout"=dword:00000000 ; 00000000/00000001
+"DisablePreemption"=dword:00000000
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Direct3D\DXGI]
 "MaxFrameLatency"=dword:00000001
