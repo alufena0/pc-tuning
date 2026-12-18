@@ -20,7 +20,9 @@ powershell -nop -ex bypass -c "& takeown /f 'C:\Windows\System32\restore\Machine
 ::reg delete HKLM\SYSTEM\CurrentControlSet\Enum\DISPLAY\GSM60B2\5&2adb58f6&4&UID37124\Device Parameters /v EDID /f >NUL 2>&1
 "G:\Setups\patchciv.exe" "D:\SteamLibrary\steamapps\common\Sid Meier's Civilization V\CivilizationV.exe" >NUL 2>&1
 reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\ShellServiceObjectDelayLoad" /f >NUL 2>&1 & reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\ShellServiceObjectDelayLoad" /f >NUL 2>&1
+reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\DeviceInstall\Parameters" /v "DeviceInstallDisabled" /t REG_DWORD /d 0 /f >NUL 2>&1
 for /f "tokens=1" %%A in ('reg query "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" ^| findstr /i "Mozilla-Firefox-"') do reg delete "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" /v "%%A" /f >NUL 2>&1
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Disable-MMAgent -ApplicationPreLaunch -ApplicationLaunchPrefetching -PageCombining -OperationAPI -ErrorAction SilentlyContinue; Set-MMAgent -MaxOperationAPIFiles 2048" >NUL 2>&1
 reg delete HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\IrisService /f >NUL 2>&1
 reg delete HKEY_CURRENT_USER\Software\Spoon /f >NUL 2>&1
 ::reg delete HKLM\SOFTWARE\Microsoft\Windows\Dwm /v ShaderLinkingGPUBlacklist /f >NUL 2>&1
@@ -30,6 +32,12 @@ rd /s /q C:\Windows\Prefetch >nul 2>&1
 takeown /f C:\Users\Administrator\AppData\Local\Microsoft\GameDVR /r /d y >nul 2>&1
 icacls C:\Users\Administrator\AppData\Local\Microsoft\GameDVR /grant Administrator:(OI)(CI)F /t >nul 2>&1
 rd /s /q C:\Users\Administrator\AppData\Local\Microsoft\GameDVR >nul 2>&1
+for /d %%P in ("%APPDATA%\Mozilla\Firefox\Profiles\*") do (if exist "%%P\datareporting" (rd /s /q "%%P\datareporting" & md "%%P\datareporting")) >nul 2>&1
+manage-bde -off C:
+manage-bde -off D:
+manage-bde -off E:
+manage-bde -off F:
+manage-bde -off G:
 sc stop ClickToRunSvc >NUL 2>&1
 sc stop NVDisplay.ContainerLocalSystem >NUL 2>&1
 sc config NVDisplay.ContainerLocalSystem start= disabled >NUL 2>&1
@@ -65,12 +73,16 @@ sc stop DoSvc >NUL 2>&1
 sc stop TeamViewer >NUL 2>&1
 sc stop RazerExperienceService >NUL 2>&1
 sc stop "Steam Client Service" >NUL 2>&1
+sc stop NcbService >NUL 2>&1
+sc stop PawnIO >NUL 2>&1
+taskkill /f /t /im figma_agent.exe >NUL 2>&1
 taskkill /f /t /im WindowsMigration.exe >NUL 2>&1
 taskkill /f /t /im WindowsBackupClient.exe >NUL 2>&1
 taskkill /f /t /im SoftLandingTask.exe >NUL 2>&1
 taskkill /f /t /im DesktopStickerEditorWin32Exe.exe >NUL 2>&1
 taskkill /f /t /im CrossDeviceResume.exe >NUL 2>&1
 taskkill /f /t /im DiscoveryHubApp.exe >NUL 2>&1
+taskkill /f /t /im copilot-runtime.exe >NUL 2>&1
 taskkill /f /t /im RRCsrv.exe >NUL 2>&1
 taskkill /f /t /im acrotray.exe >NUL 2>&1
 taskkill /f /t /im alg.exe >NUL 2>&1
@@ -157,7 +169,6 @@ taskkill /f /t /im WinUpdateHelper.exe >NUL 2>&1
 taskkill /f /t /im sppsvc.exe >NUL 2>&1
 taskkill /f /t /im sqlwriter.exe >NUL 2>&1
 taskkill /f /t /im ssh-agent.exe >NUL 2>&1
-taskkill /f /t /im provtool.exe >NUL 2>&1
 taskkill /f /t /im ssh.exe >NUL 2>&1
 taskkill /f /t /im StartMenuExperienceHost.exe >NUL 2>&1
 taskkill /f /t /im SystemSettingsBroker.exe >NUL 2>&1
@@ -260,6 +271,8 @@ taskkill /f /t /im EpicOnlineServicesInstaller.exe >NUL 2>&1
 taskkill /f /t /im EpicGamesLauncher.exe >NUL 2>&1
 taskkill /f /t /im EpicOnlineServicesUIHelper.exe >NUL 2>&1
 taskkill /f /t /im ScreenClippingHost.exe >NUL 2>&1
+taskkill /f /t /im OcrEngine.Background.Host.exe >NUL 2>&1
+taskkill /f /t /im gsudo.exe >NUL 2>&1
 fsutil usn deletejournal /d /n c:
 fsutil usn deletejournal /d /n d:
 fsutil usn deletejournal /d /n e:
@@ -408,6 +421,7 @@ DISM /Online /Add-Capability /CapabilityName:Language.Basic~~~en-US~0.0.1.0 /NoR
 DISM /Online /Add-Capability /CapabilityName:Language.Basic~~~pt-BR~0.0.1.0 /NoRestart >NUL 2>&1 & rem emoji picker
 dism /online /add-capability /capabilityname:DirectX.Configuration.Database~~~~0.0.1.0 /NoRestart >NUL 2>&1
 DISM /Online /Add-Capability /CapabilityName:WMIC~~~~0.0.1.0 /NoRestart >NUL 2>&1
+DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /NoRestart >NUL 2>&1
 ::dism /online /remove-capability /capabilityname:DirectX.Configuration.Database~~~~0.0.1.0 /NoRestart >NUL 2>&1
 ::packages
 powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$apps=@('MSTeams','Microsoft.AIFabric','Microsoft.StartExperiencesApp','MSPaint','Microsoft.Services.Store.Engagement','NcsiUwpApp','Microsoft.Advertising.Xaml','Microsoft-Windows-Hello-Face','9E2F88E3.Twitter','1527c705-839a-4832-9118-54d4Bd6a0c89','46928bounde.EclipseManager','ActiproSoftwareLLC.562882FEEB491','AdobeSystemsIncorporated.AdobePhotoshopExpress','ClearChannelRadioDigital.iHeartRadio','D5EA27B7.Duolingo-LearnLanguagesforFree','Flipboard.Flipboard','InputApp','king.com.CandyCrushSaga','king.com.CandyCrushSodaSaga','Microsoft.3DBuilder','Microsoft.549981C3F5F10','Microsoft.AAD.BrokerPlugin','Microsoft.AccountsControl','Microsoft.Appconnector','Microsoft.AsyncTextService','Microsoft.BingFinance','Microsoft.BingNews','Microsoft.BingSports','Microsoft.BingWeather','Microsoft.BioEnrollment','Microsoft.CommsPhone','Microsoft.CredDialogHost','Microsoft.ECApp','Microsoft.GamingApp','Microsoft.GetHelp','Microsoft.Getstarted','Microsoft.GroupMe10','Microsoft.LockApp','Microsoft.Messaging','Microsoft.Microsoft3DViewer','Microsoft.MicrosoftOfficeHub','Microsoft.MicrosoftSolitaireCollection','Microsoft.MicrosoftStickyNotes','Microsoft.MinecraftUWP','Microsoft.MixedReality.Portal','Microsoft.NetworkSpeedTest','Microsoft.Office.OneNote','Microsoft.Office.Sway','Microsoft.OneConnect','Microsoft.People','Microsoft.PPIProjection','Microsoft.Print3D','Microsoft.RemoteDesktop','Microsoft.SkypeApp','Microsoft.Todos','Microsoft.Wallet','Microsoft.Win32WebViewHost','Microsoft.WindowsAlarms','Microsoft.Windows.Apprep.ChxApp','Microsoft.Windows.AssignedAccessLockApp','Microsoft.Windows.CallingShellApp','Microsoft.Windows.CapturePicker','MicrosoftWindows.Client.WebExperience','microsoft.windowscommunicationsapps','Microsoft.Windows.ContentDeliveryManager','Microsoft.WindowsFeedback','Microsoft.WindowsFeedbackHub','Microsoft.Windows.Holographic.FirstRun','Microsoft.WindowsMaps','Microsoft.Windows.OOBENetworkCaptivePortal','Microsoft.Windows.OOBENetworkConnectionFlow','Microsoft.Windows.ParentalControls','Microsoft.Windows.PeopleExperienceHost','Microsoft.WindowsPhone','Microsoft.Windows.Photos','Microsoft.Windows.PinningConfirmationDialog','Microsoft.Windows.PrintQueueActionCenter','Microsoft.Windows.SecondaryTileExperience','Microsoft.Windows.SecureAssessmentBrowser','Microsoft.WindowsSoundRecorder','MicrosoftWindows.UndockedDevKit','Microsoft.Windows.XGpuEjectDialog','Microsoft.XboxApp','Microsoft.XboxGameCallableUI','Microsoft.XboxGameOverlay','Microsoft.XboxGamingOverlay','Microsoft.XboxIdentityProvider','Microsoft.XboxSpeechToTextOverlay','Microsoft.Xbox.TCUI','Microsoft.YourPhone','Microsoft.ZuneMusic','Microsoft.ZuneVideo','NarratorQuickStart','PandoraMediaInc.29680B314EFC2','ShazamEntertainmentLtd.Shazam','SpotifyAB.SpotifyMusic','Windows.CBSPreview','Windows.ContactSupport','Windows.PrintDialog','Clipchamp.Clipchamp','Microsoft.ApplicationCompatibilityEnhancements','Microsoft.BingSearch','MicrosoftCorporationII.QuickAssist','Microsoft.OutlookForWindows','Microsoft.PowerAutomateDesktop','MicrosoftWindows.CrossDevice','Microsoft.Windows.DevHome','GameAssist','WindowsWebExperiencePack','Windows Web Experience Pack','PowerToys.SparseApp','PowerToys.FileLocksmithContextMenu','PowerToys.ImageResizerContextMenu','PowerToys.PowerRenameContextMenu','MicrosoftWindows.Client.CoreAI','MicrosoftWindows.Client.Photon','MicrosoftWindows.Client.CoPilot','Microsoft.Windows.Ai.Copilot.Provider','Microsoft.Copilot','Microsoft.Office.ActionsServer','aimgr','Microsoft.WritingAssistant','Microsoft.MicrosoftEdgeDevToolsClient','Microsoft.Windows.AugLoop.CBS','Voiess','Speion','Livtop','InpApp','Filons','WindowsWorkload','Microsoft-Copilot-Package','Microsoft.WidgetsPlatformRuntime','Microsoft.WindowsTerminal','LinkedIn');$allInstalled=Get-AppxPackage -AllUsers -ErrorAction SilentlyContinue;$prov=Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue;foreach($a in $apps){$allInstalled | Where-Object {$_.Name -like \"*$a*\"} | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue;$prov | Where-Object {$_.DisplayName -like \"*$a*\"} | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue};$patterns=@('Microsoft-Windows-CodeIntegrity-Diagnostics-Package','Microsoft-Windows-HVSI-*','Microsoft-Windows-HypervisorEnforcedCodeIntegrity-Package','Microsoft-Windows-SenseClient-*','Microsoft-Windows-Wifi-Client-*','Windows-Defender-*','Microsoft-Windows-Ethernet-Client-Vmware-*','Microsoft-Windows-Ethernet-Client-Intel-*','Microsoft-Copilot-Package*');$allPackages=Get-WindowsPackage -Online -ErrorAction SilentlyContinue;foreach($p in $patterns){$allPackages | Where-Object {$_.PackageName -like \"*$p*\"} | Remove-WindowsPackage -Online -NoRestart -ErrorAction SilentlyContinue}" >nul 2>&1
@@ -454,6 +468,7 @@ wmic process where "name='WmiPrvSE.exe'" CALL setpriority 16384 >NUL 2>&1
 powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''WmiPrvSE.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=16384}" >NUL 2>&1
 wmic process where "name='WmiPrvSvc.exe'" CALL terminate >NUL 2>&1
 powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''WmiPrvSvc.exe''' | Invoke-CimMethod -MethodName Terminate" >NUL 2>&1
+powershell -NoProfile -Command "Get-Process explorer -ErrorAction SilentlyContinue | ForEach-Object { $_.PriorityClass = 'BelowNormal' }" >NUL 2>&1
 ::powershell -NoProfile -Command $p = Get-Process audiodg -ErrorAction SilentlyContinue; if ($p) { $p.ProcessorAffinity = 1 } >NUL 2>&1
 bcdedit /set {current} nx OptOut >NUL 2>&1
 bcdedit /set {current} nx AlwaysOff >NUL 2>&1
@@ -465,6 +480,7 @@ bcdedit /set loadoptions DISABLE-LSA-ISO,DISABLE-VBS >NUL 2>&1
 ::for /f tokens=1 %%i in ('logman query -ets ^| findstr Running') do logman stop %%i -ets
 powershell -NoProfile -ExecutionPolicy Bypass -Command "logman query -ets | Where-Object {$_ -match 'Running'} | ForEach-Object { $n=($_ -replace '\s{2,}.*$', '').Trim(); if($n -and $n -notmatch '-+$'){ logman stop $n -ets } }" >nul 2>&1
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-ProcessMitigation -System -Disable DEP,EmulateAtlThunks,SEHOP,ForceRelocateImages,RequireInfo,BottomUp,HighEntropy,StrictHandle,DisableWin32kSystemCalls,AuditSystemCall,DisableExtensionPoints,DisableFsctlSystemCalls,AuditFsctlSystemCall,BlockDynamicCode,AllowThreadsToOptOut,AuditDynamicCode,CFG,SuppressExports,StrictCFG,MicrosoftSignedOnly,AllowStoreSignedBinaries,AuditMicrosoftSigned,AuditStoreSigned,EnforceModuleDependencySigning,DisableNonSystemFonts,AuditFont,BlockRemoteImageLoads,BlockLowLabelImageLoads,PreferSystem32,AuditRemoteImageLoads,AuditLowLabelImageLoads,AuditPreferSystem32,EnableExportAddressFilter,AuditEnableExportAddressFilter,EnableExportAddressFilterPlus,AuditEnableExportAddressFilterPlus,EnableImportAddressFilter,AuditEnableImportAddressFilter,EnableRopStackPivot,AuditEnableRopStackPivot,EnableRopCallerCheck,AuditEnableRopCallerCheck,EnableRopSimExec,AuditEnableRopSimExec,AuditSEHOP,SEHOPTelemetry,TerminateOnError,DisallowChildProcessCreation,AuditChildProcess,UserShadowStack,UserShadowStackStrictMode,AuditUserShadowStack" >nul 2>&1
+powershell "ForEach($v in (Get-Command -Name \"Set-ProcessMitigation\").Parameters[\"Disable\"].Attributes.ValidValues){Set-ProcessMitigation -System -Disable $v.ToString() -ErrorAction SilentlyContinue}" >nul 2>&1
 for /f "tokens=*" %%i in ('powershell -NoProfile -Command "Get-PnpDevice | Where-Object {$_.FriendlyName -eq 'High precision event timer'} | Select-Object -ExpandProperty InstanceId"') do pnputil /disable-device "%%i" >nul 2>&1
 for /f "tokens=*" %%i in ('powershell -NoProfile -Command "Get-PnpDevice | Where-Object {$_.FriendlyName -eq 'Microsoft Device Association Root Enumerator'} | Select-Object -ExpandProperty InstanceId"') do pnputil /disable-device "%%i" >nul 2>&1
 for /f "tokens=*" %%i in ('powershell -NoProfile -Command "Get-PnpDevice | Where-Object { $_.FriendlyName -eq 'Device Association' } | Select-Object -ExpandProperty InstanceId"') do pnputil /disable-device "%%i" >nul 2>&1
@@ -521,6 +537,8 @@ powershell -NoProfile -Command "$me=[System.Security.Principal.WindowsIdentity]:
 powershell -NoProfile -Command "$me=[System.Security.Principal.WindowsIdentity]::GetCurrent().User; $sys=[System.Security.Principal.SecurityIdentifier]'S-1-5-18'; $read=[System.Security.AccessControl.RegistryRights]'ReadKey'; $dw=[System.Security.AccessControl.RegistryRights]'SetValue,CreateSubKey,Delete'; $al=[System.Security.AccessControl.AccessControlType]::Allow; $dn=[System.Security.AccessControl.AccessControlType]::Deny; $ci=[System.Security.AccessControl.InheritanceFlags]::ContainerInherit; $no=[System.Security.AccessControl.PropagationFlags]::None; $p='HKCU:\Software\Microsoft\Windows\CurrentVersion\Search\JumplistData'; if(-not(Test-Path $p)){New-Item $p -Force|Out-Null}; Get-Item $p|Select-Object -ExpandProperty Property|%%{Remove-ItemProperty -Path $p -Name $_ -EA 0}; $acl=New-Object System.Security.AccessControl.RegistrySecurity; $acl.SetAccessRuleProtection($true,$false); $acl.AddAccessRule((New-Object System.Security.AccessControl.RegistryAccessRule($me,$read,$ci,$no,$al))); $acl.AddAccessRule((New-Object System.Security.AccessControl.RegistryAccessRule($sys,$dw,$ci,$no,$dn))); Set-Acl $p $acl" >nul 2>&1
 powershell -NoProfile -Command "$me=[System.Security.Principal.WindowsIdentity]::GetCurrent().User; $sys=[System.Security.Principal.SecurityIdentifier]'S-1-5-18'; $full=[System.Security.AccessControl.RegistryRights]'FullControl'; $dw=[System.Security.AccessControl.RegistryRights]'SetValue,CreateSubKey,Delete'; $allow=[System.Security.AccessControl.AccessControlType]::Allow; $deny=[System.Security.AccessControl.AccessControlType]::Deny; $ci=[System.Security.AccessControl.InheritanceFlags]::ContainerInherit; $none=[System.Security.AccessControl.PropagationFlags]::None; $p='HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\lsass.exe'; $acl=New-Object System.Security.AccessControl.RegistrySecurity; $acl.SetAccessRuleProtection($true,$false); $acl.AddAccessRule((New-Object System.Security.AccessControl.RegistryAccessRule($me,$full,$ci,$none,$allow))); $acl.AddAccessRule((New-Object System.Security.AccessControl.RegistryAccessRule($sys,$dw,$ci,$none,$deny))); Set-Acl $p $acl" >nul 2>&1
 powershell -NoP -C "$k='HKCU:\Software\Microsoft\Windows\CurrentVersion\RunNotification';if(Test-Path $k){$n=(Get-Item $k).Property|?{$_ -like '*MicrosoftCopilotAutoLaunch*'};if($n){Remove-ItemProperty $k -Name $n -Force}}" >nul 2>&1
+@if exist "%windir%\System32\AMD\EeuDumps\" (rd /s /q "%windir%\System32\AMD\EeuDumps" && mklink /d "%windir%\System32\AMD\EeuDumps" NUL:) & for /d %%R in ("%windir%\System32\DriverStore\FileRepository\amdfendr.inf_amd64_*") do @if exist "%%R\AMD\EeuDumps\" (rd /s /q "%%R\AMD\EeuDumps" && mklink /d "%%R\AMD\EeuDumps" NUL:) >nul 2>&1
+@if exist "%ProgramData%\NVIDIA Corporation\nvtopps\nct\" (rd /s /q "%ProgramData%\NVIDIA Corporation\nvtopps\nct" && mklink /d "%ProgramData%\NVIDIA Corporation\nvtopps\nct" NUL:) >nul 2>&1
 pnputil /disable-device "ROOT\AMDLOG\0000" >nul 2>&1
 pnputil /disable-device "ROOT\AMDSAFD&FUN_01&REV_01\0000" >nul 2>&1
 pnputil /remove-device "ROOT\KDNIC\0000" >nul 2>&1 & rem disable/remove
@@ -732,6 +750,9 @@ rundll32.exe pnpclean.dll,RunDLL_PnpClean /DRIVERS /MAXCLEAN >nul 2>&1
 rundll32.exe fthsvc.dll,FthSysprepSpecialize >nul 2>&1
 rundll32.exe "%PROGRAMFILES%\NVIDIA Corporation\Installer2\InstallerCore\NVI2.DLL",UninstallPackage NvTelemetryContainer >nul 2>&1
 rundll32.exe "%PROGRAMFILES%\NVIDIA Corporation\Installer2\InstallerCore\NVI2.DLL",UninstallPackage NvTelemetry >nul 2>&1
+Rundll32.exe "%PROGRAMFILES%\NVIDIA Corporation\Installer2\InstallerCore\NVI2.dll",UninstallPackage Display.3DVision >nul 2>&1
+Rundll32.exe "%PROGRAMFILES%\NVIDIA Corporation\Installer2\InstallerCore\NVI2.dll",UninstallPackage Display.Audio >nul 2>&1
+Rundll32.exe "%PROGRAMFILES%\NVIDIA Corporation\Installer2\InstallerCore\NVI2.dll",UninstallPackage Ansel >nul 2>&1
 nvidia-smi.exe -e 0 >nul 2>&1
 nvidia-smi.exe -acp 0 >nul 2>&1
 c:\windows\system32\rundll32.exe AppxDeploymentClient.dll,AppxCleanupOrphanPackages >nul 2>&1
@@ -746,7 +767,7 @@ icacls C:\Windows\System32\SleepStudy /remove:g Administrators >nul 2>&1
 takeown /f C:\$WinREAgent /r /d y >nul 2>&1
 icacls C:\$WinREAgent /grant %username%:F /t /q >nul 2>&1
 rd /s /q C:\$WinREAgent >nul 2>&1
-"C:\Program Files (x86)\ViVeTool\ViVeTool.exe" /disable /id:45624564,46892085,53397005,37926450,56517033,47205210,44571814,44573982,57703775,52580392,50902630,59765208,58989070,62103454 >nul 2>&1
+"C:\Program Files (x86)\ViVeTool\ViVeTool.exe" /disable /id:45624564,46892085,53397005,37926450,56517033,47205210,44571814,44573982,57703775,52580392,50902630,59765208,58989070,62103454,58375086,63366798,61161244,58375066,61199980,40012896,60775414,62643951,63332473 >nul 2>&1
 "C:\Program Files (x86)\ViVeTool\ViVeTool.exe" /enable /id:49453572,42651849,48433719,55369237,60786016,46719714,60716524,61391826,58989092 >nul 2>&1
 "C:\Program Files (x86)\ViVeTool\ViVeTool.exe" /reset /id:55182474,56625728 >nul 2>&1
 RD /S /Q %windir%\System32\Tasks\Microsoft\Windows\WindowsAI >nul 2>&1
@@ -761,6 +782,7 @@ for /f "tokens=2" %%S in ('whoami /user ^| findstr /r "S-1-5-21"') do (for /f "t
 cmdkey /delete:MicrosoftAccount:target=SSO_POP_Device >nul 2>&1
 cmdkey /delete:WindowsLive:target=virtualapp/didlogical >nul 2>&1
 ::taskkill /f /t /im ctfmon.exe>nul 2>&1 & timeout /t 1>nul & start "" "%SystemRoot%\System32\ctfmon.exe" /n
+@powershell.exe -NoProfile -Command "$k='HKLM:\SYSTEM\CurrentControlSet\Services\NVDisplay.ContainerLocalSystem\Parameters\LocalSystem\Watchdog\Session';$v=(Get-ItemProperty -LiteralPath $k -Name Parameters).Parameters;$n=$v -replace '(^|\s)-l\s+[1-6](?=\s|$)','$1-l 0';if($n -ne $v){Set-ItemProperty -LiteralPath $k -Name Parameters -Value $n}"
 taskkill /f /t /im AppActions.exe >nul 2>&1
 taskkill /f /t /im fireshot-chrome-plugin.exe >nul 2>&1
 taskkill /f /t /im TiWorker.exe >nul 2>&1
