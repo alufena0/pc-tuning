@@ -4,6 +4,7 @@ setlocal
 ::schtasks /Change /TN "\CreateExplorerShellUnelevatedTask" /Disable
 ::schtasks /Change /TN "\CreateExplorerShellUnelevatedTask" /Enable
 for /f "skip=1 usebackq tokens=1 delims=," %%a in (`schtasks /query /fo CSV`) do (echo "%%~a" | findstr /i "GoogleUpdateTaskUser" >nul && schtasks /delete /tn "%%~a" /f)
+schtasks /Change /TN "Microsoft\Windows\Setup\SetupRecoveryDataTask" /Disable
 schtasks /delete /tn "\Microsoft\Windows\PerformanceTrace\ShowFeedbackToast" /f
 schtasks /Change /TN "\Microsoft\Windows\Setup\gwx\launchtrayprocess" /Disable
 schtasks /Change /TN "\Microsoft\Windows\Setup\gwx\refreshgwxconfig" /Disable
