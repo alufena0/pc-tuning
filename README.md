@@ -148,7 +148,6 @@ The files are separate. This is an index, not a setup guide. Some scripts contai
 - [`Set Save Contents.ps1`](./Set%20Save%20Contents.ps1): writes a folder structure and selected file contents to a text dump.
 - [`Set Shortcut Flags for Chrome.ps1`](./Set%20Shortcut%20Flags%20for%20Chrome.ps1): creates or updates a Chrome shortcut with configured command-line flags.
 - [`Set Shortcut Flags for Edge.ps1`](./Set%20Shortcut%20Flags%20for%20Edge.ps1): creates or updates an Edge shortcut with configured command-line flags.
-- [`Set Shortcut Params for Epic Games Launcher.ps1`](./Set%20Shortcut%20Params%20for%20Epic%20Games%20Launcher.ps1): creates or updates the Epic Games Launcher shortcut with configured parameters.
 - [`Set Shortcut Params for GOG Galaxy.ps1`](./Set%20Shortcut%20Params%20for%20GOG%20Galaxy.ps1): creates a GOG Galaxy shortcut and launcher with GPU use disabled.
 - [`Set Shortcut Params for Steam.ps1`](./Set%20Shortcut%20Params%20for%20Steam.ps1): creates or updates a Steam shortcut with configured launch parameters.
 - [`Suspend Process.ps1`](./Suspend%20Process.ps1): suspends a selected process.
