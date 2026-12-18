@@ -120,7 +120,6 @@ The files are separate. This is an index, not a setup guide. Some scripts contai
 - [`Optimize Ngen Assemblies.ps1`](./Optimize%20Ngen%20Assemblies.ps1): runs .NET Native Image Generator for installed assemblies.
 - [`Rebuild Icon Cache.bat`](./Rebuild%20Icon%20Cache.bat): rebuilds the Windows icon cache.
 - [`Repair & Install Dependencies.bat`](./Repair%20%26%20Install%20Dependencies.bat): contains runtime installation and repair commands. Some paths are local to a particular setup.
-- [`Repair Epic Online Services.bat`](./Repair%20Epic%20Online%20Services.bat): repairs or reinstalls Epic Online Services.
 - [`Repair Rainmeter.bat`](./Repair%20Rainmeter.bat): runs the Rainmeter repair command.
 - [`Repair Steam Service.bat`](./Repair%20Steam%20Service.bat): runs the Steam Client Service repair command.
 - [`Reset Monitor.ps1`](./Reset%20Monitor.ps1): sends the keyboard shortcut used to reset the graphics driver.
