@@ -1,12 +1,12 @@
 @echo off
 goto :MAIN
 
+:: used with the windhawk mod "taskbar empty space clicks" clicking empty taskbar space triggers this script
+
 :__PS_BEGIN__
 $ErrorActionPreference = 'Stop'
 
 $fluxPath = "C:\Users\Administrator\AppData\Local\FluxSoftware\Flux\flux.exe"
-
-:: used with the windhawk mod "taskbar empty space clicks" clicking empty taskbar space triggers this script
 
 $running = @(Get-Process -Name flux -ErrorAction SilentlyContinue)
 if ($running.Count -eq 0) {
