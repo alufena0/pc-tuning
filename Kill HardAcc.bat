@@ -437,14 +437,14 @@ DISM /Online /Cleanup-Image /StartComponentCleanup /ResetBase >NUL 2>&1
 ::if not exist C:\Windows\System32\wbem\WMIC.exe DISM /Online /Add-Capability /CapabilityName:WMIC~~~~ >NUL 2>&1
 wmic process where "name='Adobe Crash Processor.exe'" CALL terminate >NUL 2>&1
 powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''Adobe Crash Processor.exe''' | Invoke-CimMethod -MethodName Terminate" >NUL 2>&1
-wmic process where "name='ctfmon.exe'" CALL setpriority 16384 >NUL 2>&1
-powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''ctfmon.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=16384}" >NUL 2>&1
-wmic process where "name='dllhost.exe'" CALL setpriority 16384 >NUL 2>&1
-powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''dllhost.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=16384}" >NUL 2>&1
+::wmic process where "name='ctfmon.exe'" CALL setpriority 16384 >NUL 2>&1
+::powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''ctfmon.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=16384}" >NUL 2>&1
+::wmic process where "name='dllhost.exe'" CALL setpriority 16384 >NUL 2>&1
+::powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''dllhost.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=16384}" >NUL 2>&1
 wmic process where "name='dwm.exe'" CALL setpriority 128 >NUL 2>&1
 powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''dwm.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=128}" >NUL 2>&1
-wmic process where "name='fontdrvhost.exe'" CALL setpriority 64 >NUL 2>&1
-powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''fontdrvhost.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=64}" >NUL 2>&1
+::wmic process where "name='fontdrvhost.exe'" CALL setpriority 64 >NUL 2>&1
+::powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''fontdrvhost.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=64}" >NUL 2>&1
 wmic process where "name='audiodg.exe'" CALL setpriority 64 >NUL 2>&1
 powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''audiodg.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=64}" >NUL 2>&1
 wmic process where "name='MoUsoCoreWorker.exe'" CALL terminate >NUL 2>&1
@@ -455,18 +455,18 @@ wmic process where "name='OfficeClickToRun.exe'" CALL terminate >NUL 2>&1
 powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''OfficeClickToRun.exe''' | Invoke-CimMethod -MethodName Terminate" >NUL 2>&1
 wmic process where "name='taskhostw.exe'" CALL terminate >NUL 2>&1
 powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''taskhostw.exe''' | Invoke-CimMethod -MethodName Terminate" >NUL 2>&1
-wmic process where "name='winlogon.exe'" CALL setpriority 64 >NUL 2>&1
-powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''winlogon.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=64}" >NUL 2>&1
-wmic process where "name='svchost.exe'" CALL setpriority 16384 >NUL 2>&1
-powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''svchost.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=16384}" >NUL 2>&1
-wmic process where "name='ShellHost.exe'" CALL setpriority 16384 >NUL 2>&1
-powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''ShellHost.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=16384}" >NUL 2>&1
-wmic process where "name='WmiPrvSE.exe'" CALL setpriority 16384 >NUL 2>&1
-powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''WmiPrvSE.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=16384}" >NUL 2>&1
+::wmic process where "name='winlogon.exe'" CALL setpriority 64 >NUL 2>&1
+::powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''winlogon.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=64}" >NUL 2>&1
+::wmic process where "name='svchost.exe'" CALL setpriority 16384 >NUL 2>&1
+::powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''svchost.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=16384}" >NUL 2>&1
+::wmic process where "name='ShellHost.exe'" CALL setpriority 16384 >NUL 2>&1
+::powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''ShellHost.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=16384}" >NUL 2>&1
+::wmic process where "name='WmiPrvSE.exe'" CALL setpriority 16384 >NUL 2>&1
+::powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''WmiPrvSE.exe''' | Invoke-CimMethod -MethodName SetPriority -Arguments @{Priority=16384}" >NUL 2>&1
 wmic process where "name='WmiPrvSvc.exe'" CALL terminate >NUL 2>&1
 powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'Name=''WmiPrvSvc.exe''' | Invoke-CimMethod -MethodName Terminate" >NUL 2>&1
-powershell -NoProfile -Command "Get-Process explorer -ErrorAction SilentlyContinue | ForEach-Object { $_.PriorityClass = 'BelowNormal' }" >NUL 2>&1
-::powershell -NoProfile -Command $p = Get-Process audiodg -ErrorAction SilentlyContinue; if ($p) { $p.ProcessorAffinity = 1 } >NUL 2>&1
+::powershell -NoProfile -Command "Get-Process explorer -ErrorAction SilentlyContinue | ForEach-Object { $_.PriorityClass = 'BelowNormal' }" >NUL 2>&1
+powershell -NoProfile -Command $p = Get-Process audiodg -ErrorAction SilentlyContinue; if ($p) { $p.ProcessorAffinity = 1 } >NUL 2>&1
 bcdedit /set {current} nx OptOut >NUL 2>&1
 bcdedit /set {current} nx AlwaysOff >NUL 2>&1
 ::bcdedit /deletevalue nx >NUL 2>&1
@@ -755,8 +755,10 @@ nvidia-smi.exe -acp 0 >nul 2>&1
 c:\windows\system32\rundll32.exe AppxDeploymentClient.dll,AppxCleanupOrphanPackages >nul 2>&1
 mkdir "%USERPROFILE%\Desktop" "%USERPROFILE%\Documents" "%USERPROFILE%\Pictures" "%USERPROFILE%\Music" "%USERPROFILE%\Videos" "%USERPROFILE%\Favorites" "%USERPROFILE%\Downloads" "%USERPROFILE%\Pictures\Screenshots" 2>nul
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Disable-MMAgent -ApplicationPreLaunch -ApplicationLaunchPrefetching -PageCombining -OperationAPI -ErrorAction SilentlyContinue; Set-MMAgent -MaxOperationAPIFiles 2048" >NUL 2>&1
+takeown /f "%windir%\WinSxS\pending.xml" >NUL 2>&1
+icacls "%windir%\WinSxS\pending.xml" /grant *S-1-5-32-544:F >NUL 2>&1
+del /f /q "%windir%\WinSxS\pending.xml" >NUL 2>&1
 for /f "delims=" %%i in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services" /f "GoogleUpdater" /k /s') do reg add "%%i" /v Start /t REG_DWORD /d 3 /f >NUL 2>&1
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ChildItem 'HKCU:\Software\Classes\Local Settings\MrtCache' -Recurse -EA 0 | %%{ $k=$_; $k.GetValueNames() | ?{ $_ -like '*ShellNewDisplayName_Bmp*' } | %%{ if($k.GetValue($_) -ne ''){Set-ItemProperty $k.PSPath $_ ''} } }"
 for /d %%F in ("C:\Windows\System32\config\systemprofile\AppData\Local\tw-*.tmp") do rd /s /q "%%F" >NUL 2>&1
 ::for /F "tokens=*" %%i in ('wevtutil.exe el') do wevtutil.exe cl "%%i" >nul 2>&1
 if exist %SystemDrive%\hiberfil.sys (takeown /f %SystemDrive%\hiberfil.sys /d y >nul 2>&1 & icacls %SystemDrive%\hiberfil.sys /grant Administrators:F >nul 2>&1 & attrib -s -h %SystemDrive%\hiberfil.sys >nul 2>&1 & del /f /q %SystemDrive%\hiberfil.sys >nul 2>&1)
@@ -782,6 +784,7 @@ cmdkey /delete:WindowsLive:target=virtualapp/didlogical >nul 2>&1
 ::taskkill /f /t /im ctfmon.exe>nul 2>&1 & timeout /t 1>nul & start "" "%SystemRoot%\System32\ctfmon.exe" /n
 @powershell.exe -NoProfile -Command "$k='HKLM:\SYSTEM\CurrentControlSet\Services\NVDisplay.ContainerLocalSystem\Parameters\LocalSystem\Watchdog\Session';$v=(Get-ItemProperty -LiteralPath $k -Name Parameters).Parameters;$n=$v -replace '(^|\s)-l\s+[1-6](?=\s|$)','$1-l 0';if($n -ne $v){Set-ItemProperty -LiteralPath $k -Name Parameters -Value $n}"
 for /f "delims=" %%K in ('reg query "HKLM\SYSTEM\CurrentControlSet\Enum\PCI\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15" 2^>nul ^| findstr /i /b /l /c:"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\PCI\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15" ^| findstr /i /v /x /l /c:"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\PCI\VEN_10EC&DEV_8168&SUBSYS_86771043&REV_15"') do (reg add "%%K\Device Parameters\Interrupt Management\MessageSignaledInterruptProperties" /v MSISupported /t REG_DWORD /d 1 /f & reg add "%%K\Device Parameters\Interrupt Management\MessageSignaledInterruptProperties" /v MessageNumberLimit /t REG_DWORD /d 4 /f & reg add "%%K\Device Parameters\Interrupt Management\Affinity Policy" /v DevicePolicy /t REG_DWORD /d 4 /f & reg add "%%K\Device Parameters\Interrupt Management\Affinity Policy" /v AssignmentSetOverride /t REG_BINARY /d 04 /f) >nul 2>&1
+powershell -NoProfile -Command "foreach($k in gci 'HKCU:\Software\Classes\Local Settings\MrtCache' -Recurse){foreach($n in $k.Property -like '*Microsoft.Paint*ShellNewDisplayName_Bmp*'){[Microsoft.Win32.Registry]::SetValue($k.Name,$n,''); $k.Name}}" >nul 2>&1
 taskkill /f /t /im AppActions.exe >nul 2>&1
 taskkill /f /t /im fireshot-chrome-plugin.exe >nul 2>&1
 taskkill /f /t /im TiWorker.exe >nul 2>&1
