@@ -16,7 +16,7 @@ sc stop "Steam Client Service" >NUL 2>&1
 sc stop NcbService >NUL 2>&1
 sc stop HapticService >NUL 2>&1
 sc stop PawnIO >NUL 2>&1
-taskkill /f /t /im figma_agent.exe >NUL 2>&1
+taskkill /F /T /IM figma_agent.exe >NUL 2>&1
 taskkill /F /T /IM ScreenClippingHost.exe >nul 2>&1
 taskkill /F /T /IM fireshot-chrome-plugin.exe >nul 2>&1
 taskkill /F /T /IM CompPkgSrv.exe >nul 2>&1
@@ -62,17 +62,25 @@ taskkill /F /T /IM OcrEngine.Background.Host.exe >NUL 2>&1
 taskkill /F /T /IM copilot-runtime.exe >NUL 2>&1
 taskkill /F /T /IM WUDFHost.exe >NUL 2>&1
 taskkill /F /T /IM gsudo.exe >NUL 2>&1
+taskkill /F /T /IM manage-bde.exe >NUL 2>&1
+taskkill /F /T /IM ShellHost.exe >NUL 2>&1
+taskkill /F /T /IM StartMenuExperienceHost.exe >NUL 2>&1
+taskkill /F /FI "status eq not responding" >nul 2>&1
+taskkill /F /IM explorer.exe >NUL 2>&1
+taskkill /F /IM dwm.exe >NUL 2>&1
+powershell -NoProfile -Command "$deadline=(Get-Date).AddSeconds(8); while (-not (Get-Process dwm -ErrorAction SilentlyContinue) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200 }"
+start "" "%WINDIR%\explorer.exe"
+::powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\Administrator\Documents\Set DWM Threads.ps1"
+powershell -NoProfile -Command $p = Get-Process audiodg -ErrorAction SilentlyContinue; if ($p) { $p.ProcessorAffinity = 1 } >NUL 2>&1
 "%windir%\System32\lodctr.exe" /R & "%windir%\SysWOW64\lodctr.exe" /R
 powershell -NoProfile -Command "Set-Clipboard -Value $null" >NUL 2>&1
-powershell -NoProfile -Command "Get-Process explorer -ErrorAction SilentlyContinue | ForEach-Object { $_.PriorityClass = 'BelowNormal' }" >NUL 2>&1
+::powershell -NoProfile -Command "Get-Process explorer -ErrorAction SilentlyContinue | ForEach-Object { $_.PriorityClass = 'BelowNormal' }" >NUL 2>&1
 rd /s /q C:\Windows\Prefetch >nul 2>&1
 netsh interface ip delete arpcache >nul 2>&1
 ipconfig /flushdns >nul 2>&1
 powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\Administrator\Documents\Set Process Priority.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\Administrator\Documents\Set Memory Leak Trim.ps1"
-powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\Administrator\Documents\Set DWM Threads.ps1"
 "C:\Program Files (x86)\WinMemoryCleaner\WinMemoryCleaner.exe" /StandbyList
 start /B "" "C:\Users\Administrator\Documents\Kill Razer.bat"
-taskkill /F /FI "status eq not responding" >nul 2>&1
 taskkill /F /T /IM conhost.exe >NUL 2>&1
 exit
