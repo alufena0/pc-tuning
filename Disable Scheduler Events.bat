@@ -4,6 +4,9 @@ setlocal
 ::schtasks /Change /TN "\CreateExplorerShellUnelevatedTask" /Disable
 ::schtasks /Change /TN "\CreateExplorerShellUnelevatedTask" /Enable
 for /f "skip=1 usebackq tokens=1 delims=," %%a in (`schtasks /query /fo CSV`) do (echo "%%~a" | findstr /i "GoogleUpdateTaskUser" >nul && schtasks /delete /tn "%%~a" /f)
+schtasks /Delete /TN "\PlatformExperiencesHelper_Daily" /F
+schtasks /Delete /TN "\PlatformExperiencesHelper_Metrics" /F
+schtasks /Delete /TN "\PlatformExperiencesHelper_OnUnlock" /F
 schtasks /Change /TN "Microsoft\Windows\Setup\SetupRecoveryDataTask" /Disable
 schtasks /delete /tn "\Microsoft\Windows\PerformanceTrace\ShowFeedbackToast" /f
 schtasks /Change /TN "\Microsoft\Windows\Setup\gwx\launchtrayprocess" /Disable
@@ -60,6 +63,8 @@ schtasks /Change /TN "\Microsoft\Windows\AppID\PolicyConverter" /Disable
 schtasks /Change /TN "\Microsoft\Windows\AppID\SmartScreenSpecific" /Disable
 schtasks /Change /TN "\Microsoft\Windows\AppID\VerifiedPublisherCertStoreCheck" /Disable
 schtasks /Change /TN "\Microsoft\Windows\ApplicationData\appuriverifierdaily" /Disable
+schtasks /Change /TN "\Microsoft\Windows\BitLocker\BitLocker PIN Protector Removal" /Disable
+schtasks /Change /TN "\Microsoft\Windows\BitLocker\BitLocker PIN Protector Required" /Disable
 schtasks /Change /TN "\Microsoft\Windows\ApplicationData\appuriverifierinstall" /Disable
 schtasks /Change /TN "\Microsoft\Windows\ApplicationData\CleanupTemporaryState" /Disable
 schtasks /Change /TN "\Microsoft\Windows\ApplicationData\DsSvcCleanup" /Disable
