@@ -65,12 +65,13 @@ taskkill /F /T /IM gsudo.exe >NUL 2>&1
 taskkill /F /T /IM manage-bde.exe >NUL 2>&1
 taskkill /F /T /IM ShellHost.exe >NUL 2>&1
 taskkill /F /T /IM StartMenuExperienceHost.exe >NUL 2>&1
+taskkill /F /T /IM AppVShNotify.exe >NUL 2>&1
 taskkill /F /FI "status eq not responding" >nul 2>&1
 taskkill /F /IM explorer.exe >NUL 2>&1
 taskkill /F /IM dwm.exe >NUL 2>&1
 powershell -NoProfile -Command "$deadline=(Get-Date).AddSeconds(8); while (-not (Get-Process dwm -ErrorAction SilentlyContinue) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200 }"
 start "" "%WINDIR%\explorer.exe"
-::powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\Administrator\Documents\Set DWM Threads.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\Administrator\Documents\Set DWM Threads.ps1"
 powershell -NoProfile -Command $p = Get-Process audiodg -ErrorAction SilentlyContinue; if ($p) { $p.ProcessorAffinity = 1 } >NUL 2>&1
 "%windir%\System32\lodctr.exe" /R & "%windir%\SysWOW64\lodctr.exe" /R
 powershell -NoProfile -Command "Set-Clipboard -Value $null" >NUL 2>&1
@@ -82,5 +83,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\User
 powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\Administrator\Documents\Set Memory Leak Trim.ps1"
 "C:\Program Files (x86)\WinMemoryCleaner\WinMemoryCleaner.exe" /StandbyList
 start /B "" "C:\Users\Administrator\Documents\Kill Razer.bat"
-taskkill /F /T /IM conhost.exe >NUL 2>&1
+::taskkill /F /T /IM conhost.exe >NUL 2>&1
 exit
